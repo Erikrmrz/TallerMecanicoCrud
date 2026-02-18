@@ -9,7 +9,7 @@ namespace TallerMecanicoCrud.Conexion
     {
         public MySqlConnection Conectar()
         {
-            string cadenaConexion = "server=localhost; database=tallerMecanico; Uid=ErikAdmin; pwd=Erik12345678"; //Cambiar segun usuario de linux
+            string cadenaConexion = "server=20.186.95.247; database=tallerMecanico; Uid=ErikAdmin; pwd=Erik12345678";
             MySqlConnection conexion = new MySqlConnection(cadenaConexion);
             try
             {

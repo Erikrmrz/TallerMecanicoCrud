@@ -10,6 +10,11 @@ namespace TallerMecanicoCrud.Dao
     internal class clsDao
     {
         Conexion.Conexion con = new Conexion.Conexion();
+        /// <summary>
+        /// Metodo que inserta una nueva refaccion en la base de datos
+        /// </summary>
+        /// <param name="refa"> Objeto de tipo clsRefaccion </param>
+        /// <returns>retorna true si se inserto una fila, de lo contrario retorna false</returns>
         public bool InsertarRefaccion(clsRefacciones refa)
         {
             string consulta = "insert into refacciones values (@codigo, @nombre, @marca, @precio, @stocka, @stockm, @proveedor)";
@@ -26,6 +31,10 @@ namespace TallerMecanicoCrud.Dao
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
+        /// <summary>
+        /// Consulta todas las refacciones de la base de datos
+        /// </summary>
+        /// <returns>Retorna un DateTable con la lista de todas las refacciones</returns>
         public DataTable ConsultarRefacciones()
         {
             string consulta = "select * from refacciones";
@@ -37,6 +46,11 @@ namespace TallerMecanicoCrud.Dao
                 return dt;
             }
         }
+        /// <summary>
+        /// Elimina una refaccion de la base de datos basandose en el codigo de la refaccion.
+        /// </summary>
+        /// <param name="codigo">Codigo unico de la refaccion a eliminar </param>
+        /// <returns>Retorna true si se logro eliminar la refaccion</returns>
         public bool EliminarRefaccion(string codigo)
         {
             string consulta = "delete from refacciones where codigoRefaccion = @codigo";
@@ -47,6 +61,11 @@ namespace TallerMecanicoCrud.Dao
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
+        /// <summary>
+        /// Modifica una refaccion de la base de datos, se puede modificar todo menos el codigo de la refaccion.
+        /// </summary>
+        /// <param name="refa"> Objeto de tipo clsRefaccion</param>
+        /// <returns>Retorna true si la refaccion fue modificada exitosamente</returns>
         public bool ModificarRefaccion(clsRefacciones refa)
         {
             string consulta = "update refacciones set nombre=@nombre, marca=@marca, precioUnitario=@precio, " +
@@ -64,6 +83,11 @@ namespace TallerMecanicoCrud.Dao
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
+        /// <summary>
+        /// Inserta un nuevo servicio en la base de datos.
+        /// </summary>
+        /// <param name="servicio"> Objeto de tipo clsServicio</param>
+        /// <returns> Retorna true si el servicio fue insertado correctamente.</returns>
         public bool InsertarServicio(clsServicios servicio)
         {
             string consulta = "insert into servicios values (@clave, @nombre, @descripcion, @costo, @tiempo)";
@@ -78,6 +102,10 @@ namespace TallerMecanicoCrud.Dao
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
+        /// <summary>
+        /// Devuelve una lista de todos los servicios registrados en la base de datos.
+        /// </summary>
+        /// <returns>Retorna un DateTable con todos los servicios en la base de datos</returns>
         public DataTable ConsultarServicios()
         {
             string consulta = "select * from servicios";
@@ -90,6 +118,11 @@ namespace TallerMecanicoCrud.Dao
             }
 
         }
+        /// <summary>
+        /// Elimina un servicio de la base de datos basandose en la clave del servicio.
+        /// </summary>
+        /// <param name="clave"> Clave unica del servicio a eliminar</param>
+        /// <returns>Retorna true si el servicio fue eliminado exitosamente.</returns>
         public bool EliminarServicio(string clave)
         {
             string consulta = "delete from servicios where claveServicio = @clave";
@@ -100,6 +133,11 @@ namespace TallerMecanicoCrud.Dao
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
+        /// <summary>
+        /// Modifica un servicio de la base de datos, se puede modificar todo menos la clave del servicio.
+        /// </summary>
+        /// <param name="servicio"> Objeto de tipo clsServicio</param>
+        /// <returns>Retorna true si el servicio fue modificado correctamente</returns>
         public bool ModificarServicio(clsServicios servicio)
         {
             string consulta = "update servicios set nombreServicio=@nombre, descripcion=@descripcion, costoBase=@costo, " +
