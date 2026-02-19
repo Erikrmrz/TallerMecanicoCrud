@@ -89,21 +89,21 @@ namespace TallerMecanicoCrud
                 MessageBox.Show("Escribe el código de la refacción a eliminar.");
                 return;
             }
-            DialogResult confirmacion = MessageBox.Show("¿Estas seguro de que deseas eliminar el servicio? " 
-                + txtClaveServicioEliminar.Text + "?","Confirmar Eliminación",
+            DialogResult confirmacion = MessageBox.Show("Estas seguro de que deseas eliminar el servicio? "
+                + txtClaveServicioEliminar.Text + "?", "Confirmar Eliminacion",
                                                       MessageBoxButtons.YesNo,
                                                       MessageBoxIcon.Warning);
             if (confirmacion == DialogResult.Yes)
             {
                 if (dao.EliminarServicio(txtClaveServicioEliminar.Text))
                 {
-                    MessageBox.Show("Refacción eliminada con éxito.");
+                    MessageBox.Show("Refaccion eliminada con exito.");
                     txtClaveServicioEliminar.Clear();
                     actualizarTabla();
                 }
                 else
                 {
-                    MessageBox.Show("No se pudo eliminar la refacción. Verifique que el código exista.");
+                    MessageBox.Show("No se pudo eliminar la refacción. Verifique que el codigo exista.");
                 }
             }
         }
@@ -177,6 +177,15 @@ namespace TallerMecanicoCrud
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvEliminarServicio_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgvEliminarServicio.Rows[e.RowIndex];
+                txtClaveServicioEliminar.Text = fila.Cells["claveServicio"].Value.ToString();
+            }
         }
     }
 }

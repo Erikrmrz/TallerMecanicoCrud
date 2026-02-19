@@ -1,0 +1,138 @@
+﻿create database tallerMecanico;
+use tallerMecanico;
+
+create table clientes (
+    idCliente int auto_increment primary key,
+    RFC varchar(13) unique not null,
+    nombre varchar(45) not null,
+    apellidoPaterno varchar(45) not null,
+    apellidoMaterno varchar(45) not null,
+    calle varchar(45) not null,
+    numero varchar(10) not null,
+    colonia varchar(45) not null,
+    codigoPostal varchar(5) not null,
+    ciudad varchar(100) not null,
+    telefono varchar(15) not null,
+    correo varchar(45) unique not null,
+    fechaRegistro timestamp default current_timestamp
+);
+
+create table vehiculos (
+    numeroSerie varchar(45) primary key,
+    placas varchar(10) unique not null,
+    marca varchar(50) not null,
+    modelo varchar(50) not null,
+    anio int not null,
+    color varchar(30) not null,
+    kilometrajeActual int not null,
+    tipo varchar(30) not null, 
+    idCliente int not null,
+    constraint fk_cliente_vehiculo foreign key (idCliente) references clientes(idCliente)
+);
+
+create table mecanicos (
+    numEmpleado int primary key,
+    RFC varchar(20) unique not null,
+    nombre varchar(45) not null,
+    apellidoPaterno varchar(45) not null,
+    apellidoMaterno varchar(45) not null,
+    especialidades varchar(45) not null, 
+    telefono varchar(15) not null,
+    salario decimal(10,2) not null,
+    aniosExperiencia tinyint not null
+);
+
+create table servicios (
+    claveServicio varchar(20) primary key,
+    nombreServicio varchar(60) not null,
+    descripcion varchar(60) not null,
+    costoBase decimal(10,2) not null,
+    tiempoEstimadoHoras int not null
+);
+
+create table refacciones (
+    codigoRefaccion varchar(20) primary key,
+    nombre varchar(60) not null,
+    marca varchar(50) not null,
+    precioUnitario decimal(10,2) not null,
+    stockActual int not null,
+    stockMinimo int not null,
+    proveedor varchar(45)
+);
+
+create table ordenesServicio (
+    folioOrden int auto_increment primary key,
+    fechaIngreso datetime not null,
+    fechaEstimadaEntrega datetime not null,
+    fechaRealEntrega datetime not null,
+    estado enum('abierta', 'en proceso', 'finalizada', 'cancelada') default 'abierta' not null,
+    costoTotal decimal(10,2) default 0,
+    numeroSerieVehiculo varchar(17) not null,
+    constraint fk_vehiculo_orden foreign key (numeroSerieVehiculo) references vehiculos(numeroSerie)
+);
+
+create table ordenMecanico (
+    folioOrden int,
+    numEmpleado int,
+    primary key (folioOrden, numEmpleado),
+    foreign key (folioOrden) references ordenesServicio(folioOrden),
+    foreign key (numEmpleado) references mecanicos(numEmpleado)
+);
+
+create table ordenServicioDetalle (
+    folioOrden int,
+    claveServicio varchar(20),
+    primary key (folioOrden, claveServicio),
+    foreign key (folioOrden) references ordenesServicio(folioOrden),
+    foreign key (claveServicio) references servicios(claveServicio)
+);
+
+create table ordenRefaccion (
+    folioOrden int,
+    codigoRefaccion varchar(20),
+    cantidad int not null,
+    primary key (folioOrden, codigoRefaccion),
+    foreign key (folioOrden) references ordenesServicio(folioOrden),
+    foreign key (codigoRefaccion) references refacciones(codigoRefaccion)
+);
+insert into clientes (RFC, nombre, apellidoPaterno, apellidoMaterno, calle, numero, colonia, codigoPostal, ciudad, telefono, correo) 
+values 
+('RAMA900101XYZ', 'Erik', 'Ramírez', 'Díaz', 'Venustiano Carranza', '21', 'Plan de Ayala', '38980', 'Uriangato', '4451941035', 'erikramirezdiaz5@gmail.com'),
+('GUZC850512ABC', 'Osavaldo', 'Guzman', 'Plaza', 'Calle Juarez', '23', 'San Jose', '38974', 'Uriangato', '44519322134' , 'osvaldoguzmanplaza5@gmail.com'),
+('CERA780220HGT', 'Zaid', 'Cerna', 'Duran', 'Hidalgo', '10', 'Morelos', '38900', 'Moroleon', '4451234567', 'zaidcernaduran5@gmail.com'),
+('HERN921130JKI', 'Alan', 'Yael', 'Fonseca', 'Reforma', '123', 'Pueblo Nuevo', '38980', 'Uriangato', '4451949876' , 'alanyaelfonseca5@gmail.com'),
+('RODW950315PLM', 'Fernando', 'Rodriguez', 'Moreno', 'Cinco de Mayo', '8', 'Centro', '38980', 'Moroleon', '4451947654', 'fernandorodriguezmoreno5@gmail.com');
+
+insert into vehiculos (numeroSerie, placas, marca, modelo, anio, color, kilometrajeActual, tipo, idCliente)
+values 
+('1HGCM82633A001', 'GTO-123', 'Honda', 'Civic', 2020, 'Gris', 45000, 'Sedán', 1),
+('2G1FA1E34C123', 'GTO-456', 'Chevrolet', 'Chevy', 2010, 'Blanco', 150000, 'Sedán', 2),
+('3VWBA7AJ4F987', 'GTX-789', 'Volkswagen', 'Tiguan', 2022, 'Negro', 15000, 'SUV', 3),
+('4F1YR1CW2G456', 'GTO-012', 'Ford', 'F-150', 2018, 'Rojo', 85000, 'Pickup', 4),
+('5N1AR1DM6H789', 'GTO-345', 'Nissan', 'Versa', 2021, 'Azul', 30000, 'Sedán', 5);
+
+insert into refacciones (codigoRefaccion, nombre, marca, precioUnitario, stockActual, stockMinimo, proveedor)
+values 
+('REF01', 'Aceite Sintético', 'Mobil', 180.00, 50, 10, 'Lubricantes S.A.'),
+('REF02', 'Filtro Aceite', 'Fram', 120.00, 30, 5, 'Refaccionaria Local'),
+('REF03', 'Bujía Iridium', 'NGK', 250.00, 100, 20, 'AutoZone'),
+('REF04', 'Balatas Delanteras', 'Brembo', 1200.00, 10, 2, 'Frenos Max'),
+('REF05', 'Filtro Aire', 'Interfil', 150.00, 25, 5, 'Refaccionaria Local'),
+('REF06', 'Amortiguador', 'Monroe', 1800.00, 8, 2, 'Suspensiones Unidas'),
+('REF07', 'Batería 12V', 'LTH', 2500.00, 15, 3, 'LTH Oficial'),
+('REF08', 'Banda Distribución', 'Gates', 850.00, 12, 4, 'Refaccionaria Local'),
+('REF09', 'Líquido Frenos', 'Prestone', 95.00, 40, 10, 'Lubricantes S.A.'),
+('REF10', 'Anticongelante', 'Peak', 210.00, 20, 5, 'AutoZone'),
+('REF11', 'Sensor Oxígeno', 'Bosch', 1400.00, 5, 2, 'Eléctricos Garza'),
+('REF12', 'Bomba Agua', 'GMB', 1100.00, 6, 2, 'Refaccionaria Local'),
+('REF13', 'Disco Freno', 'Wagner', 950.00, 10, 4, 'Frenos Max'),
+('REF14', 'Terminal Dirección', 'Moog', 450.00, 14, 4, 'Suspensiones Unidas'),
+('REF15', 'Foco Halógeno', 'Philips', 85.00, 50, 10, 'Eléctricos Garza');
+
+insert into servicios (claveServicio, nombreServicio, descripcion, costoBase, tiempoEstimadoHoras) 
+values 
+('SERV-001', 'Afinación Mayor 4 Cil', 'Cambio de bujías, filtros aire/gasolina, lavado inyectores', 2800.00, 4),
+('SERV-002', 'Cambio de Aceite Sintético', 'Cambio de aceite motor y filtro de aceite', 1200.00, 1),
+('SERV-003', 'Frenos Delanteros', 'Cambio de balatas delanteras y rectificación de discos', 1500.00, 2),
+('SERV-004', 'Alineación y Balanceo', 'Alineación 3D y balanceo de las 4 ruedas', 800.00, 2),
+('SERV-005', 'Escaneo de Computadora', 'Diagnóstico general de sensores con scanner OBD2', 350.00, 1);

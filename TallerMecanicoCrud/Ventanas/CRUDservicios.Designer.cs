@@ -100,7 +100,7 @@
             tbAgregar.Controls.Add(label1);
             tbAgregar.Location = new Point(4, 29);
             tbAgregar.Name = "tbAgregar";
-            tbAgregar.Size = new Size(1407, 676);
+            tbAgregar.Size = new Size(1458, 668);
             tbAgregar.TabIndex = 0;
             tbAgregar.Text = "Agregar";
             tbAgregar.UseVisualStyleBackColor = true;
@@ -244,7 +244,7 @@
             tbEliminar.Controls.Add(dgvEliminarServicio);
             tbEliminar.Location = new Point(4, 29);
             tbEliminar.Name = "tbEliminar";
-            tbEliminar.Size = new Size(1407, 676);
+            tbEliminar.Size = new Size(1458, 668);
             tbEliminar.TabIndex = 1;
             tbEliminar.Text = "Eliminar";
             tbEliminar.UseVisualStyleBackColor = true;
@@ -265,6 +265,7 @@
             txtClaveServicioEliminar.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtClaveServicioEliminar.Location = new Point(235, 97);
             txtClaveServicioEliminar.Name = "txtClaveServicioEliminar";
+            txtClaveServicioEliminar.ReadOnly = true;
             txtClaveServicioEliminar.Size = new Size(307, 30);
             txtClaveServicioEliminar.TabIndex = 5;
             txtClaveServicioEliminar.TextAlign = HorizontalAlignment.Center;
@@ -300,6 +301,7 @@
             dgvEliminarServicio.RowHeadersWidth = 51;
             dgvEliminarServicio.Size = new Size(1005, 290);
             dgvEliminarServicio.TabIndex = 0;
+            dgvEliminarServicio.CellClick += dgvEliminarServicio_CellClick;
             // 
             // tbModificar
             // 
@@ -414,6 +416,7 @@
             txtClaveServicioModificar.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtClaveServicioModificar.Location = new Point(1024, 133);
             txtClaveServicioModificar.Name = "txtClaveServicioModificar";
+            txtClaveServicioModificar.ReadOnly = true;
             txtClaveServicioModificar.Size = new Size(307, 30);
             txtClaveServicioModificar.TabIndex = 20;
             txtClaveServicioModificar.TextAlign = HorizontalAlignment.Center;

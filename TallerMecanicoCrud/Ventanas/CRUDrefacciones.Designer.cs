@@ -316,6 +316,7 @@
             txtCodigoEliminar.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtCodigoEliminar.Location = new Point(235, 97);
             txtCodigoEliminar.Name = "txtCodigoEliminar";
+            txtCodigoEliminar.ReadOnly = true;
             txtCodigoEliminar.Size = new Size(307, 30);
             txtCodigoEliminar.TabIndex = 5;
             txtCodigoEliminar.TextAlign = HorizontalAlignment.Center;
@@ -351,6 +352,7 @@
             dgvEliminar.RowHeadersWidth = 51;
             dgvEliminar.Size = new Size(1005, 290);
             dgvEliminar.TabIndex = 0;
+            dgvEliminar.CellClick += dgvEliminar_CellClick;
             // 
             // tbModificar
             // 

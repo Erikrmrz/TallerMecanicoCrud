@@ -54,7 +54,7 @@ namespace TallerMecanicoCrud
                 return;
             }
 
-            
+
             clsRefacciones refa = new clsRefacciones
             {
                 codigoRefaccion = txtCodigoAgregar.Text,
@@ -78,10 +78,10 @@ namespace TallerMecanicoCrud
         {
             if (txtCodigoEliminar.Text == "")
             {
-                MessageBox.Show("Escribe el código de la refaccion a eliminar.");
+                MessageBox.Show("Escribe el codigo de la refaccion a eliminar.");
                 return;
             }
-            DialogResult confirmacion = MessageBox.Show("¿Estas seguro de que deseas eliminar el servicio? "
+            DialogResult confirmacion = MessageBox.Show("Estas seguro de que deseas eliminar el servicio? "
                 + txtCodigoEliminar.Text + "?", "Confirmar Eliminacion",
                                                       MessageBoxButtons.YesNo,
                                                       MessageBoxIcon.Warning);
@@ -89,13 +89,13 @@ namespace TallerMecanicoCrud
             {
                 if (dao.EliminarRefaccion(txtCodigoEliminar.Text))
                 {
-                    MessageBox.Show("Refacción eliminada con éxito.");
+                    MessageBox.Show("Refaccion eliminada con éxito.");
                     txtCodigoEliminar.Clear();
                     ActualizarTabla();
                 }
                 else
                 {
-                    MessageBox.Show("No se pudo eliminar la refacción. Verifique que el código exista.");
+                    MessageBox.Show("No se pudo eliminar la refaccion. Verifique que el codigo exista.");
                 }
             }
         }
@@ -115,6 +115,7 @@ namespace TallerMecanicoCrud
                 MessageBox.Show("Revisa el formato del precio.");
                 return;
             }
+
 
             clsRefacciones refa = new clsRefacciones
             {
@@ -158,5 +159,14 @@ namespace TallerMecanicoCrud
             }
         }
 
+        private void dgvEliminar_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgvModificar.Rows[e.RowIndex];
+                txtCodigoEliminar.Text = fila.Cells["codigoRefaccion"].Value.ToString();
+            }
+        }
+    
     }
 }
